@@ -20,7 +20,7 @@ REGION = os.environ.get("AWS_DEFAULT_REGION", "us-west-2")
 
 BANDS = ["Minor (2.5-3.9)", "Light (4.0-4.9)", "Moderate (5.0-5.9)", "Strong (6.0+)"]
 
-# Map views for the US tab: (center lat, center lon, zoom)
+# Map views for the US heatmap page: (center lat, center lon, zoom)
 US_VIEWS = {
     "Lower 48": (38.5, -98.5, 2.6),
     "Alaska": (58.0, -158.0, 2.6),
@@ -32,7 +32,7 @@ PERMIAN_BOX = (30.5, 33.8, -105.5, -101.0)  # (lat min, lat max, lon min, lon ma
 CASCADIA = [(40.4, -124.7), (41.5, -124.8), (43.0, -125.0), (44.5, -125.2), (46.0, -125.3),
             (47.5, -125.8), (48.5, -126.4), (49.3, -127.2), (50.0, -127.9), (50.6, -128.6)]
 
-# Cities for the "Check a city" tab: (lat, lon). All sit where the data goes down to M2.5,
+# Cities for the "Your city" page: (lat, lon). All sit where the data goes down to M2.5,
 # so their counts are comparable. Boston is there for contrast (Northeastern's home campus).
 CITIES = {
     "Vancouver, BC": (49.2827, -123.1207),

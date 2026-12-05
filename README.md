@@ -3,7 +3,9 @@
 An interactive look at four years of earthquakes (2022-2025): where they happen, how strong they
 usually are, which parts of the US get hit most, and what's going on under the Pacific Northwest.
 
-**Live app:** _add the Render URL here_
+**Live app:** https://earthquake-explorer.onrender.com/
+
+[![tests](https://github.com/yukezhaoyz/earthquake-explorer/actions/workflows/tests.yml/badge.svg)](https://github.com/yukezhaoyz/earthquake-explorer/actions/workflows/tests.yml)
 
 > It runs on Render's free tier, which sleeps when nobody has visited for a while. If the page
 > is blank at first, give it about 30 seconds to wake up; after that it's fast.
@@ -56,23 +58,23 @@ Streamlit app on Render
 | A normal axis first, a log view on request | The magnitude histogram opens on a normal (linear) axis anyone can read. The biggest quakes are then too small to see, so a "Zoom in on rare big quakes" switch flips to a log axis, labeled "each gridline = 10x more". |
 | Heatmap colors step by powers of 10 | Counts range from 1 to over 20,000, so color steps at 1, 10, 100, 1,000; the legend shows those real numbers and every cell prints its exact count. |
 | Palette type follows the data | Counts and magnitudes are ordered with no midpoint, so they use the **sequential** ColorBrewer YlGnBu. Months above or below a typical month have a real midpoint (zero), so that chart uses the **diverging** ColorBrewer PuOr. No chart colors by category, so there's no qualitative palette. |
-| One red for "look here" | A single pre-attentive highlight marks the Permian box, the Cascadia line, the biggest quakes and the selected city, always with a text label. Blue data and red stay distinct for all three kinds of color blindness. |
+| One red for "look here" | A single pre-attentive highlight marks the Permian box, the Cascadia line, the biggest quakes and the selected city, always with a text label. Blue data and red stay distinct for all three kinds of color blindness. The one exception is the What's next time lapse, where a new quake starts red and fades to blue as it ages; its legend says so. |
 | Contrast checked against WCAG | Text is 4.5:1 or more (heatmap numbers switch between black and white per cell). Chart marks are 3:1 or more. |
 | Never color alone | Heatmap cells print their counts, map dots use both size and color, and the selected city is bold as well as highlighted. |
-| One page at a time: intro, then world → strength → time → US → one city → takeaways, with Back/Next and arrow keys | "Overview first, zoom and filter, details on demand": one Filters menu drives every page, hover shows exact values, and each page remembers its own settings. |
+| One page at a time: intro, then world → strength → time → US → one city → what's next → takeaways, with Back/Next and arrow keys | "Overview first, zoom and filter, details on demand": one Filters menu drives every page, hover shows exact values, and each page remembers its own settings. |
 | Scroll-to-zoom turned off on maps | Scrolling the page shouldn't zoom a map the cursor happens to cross. |
-| Every map has a table | Under each map, a closed "View as table" lists the quakes it shows, for screen readers and anyone who wants exact values. |
+| Exact values, not only maps | The world and city maps each have a closed "View as table" listing the quakes they show. The US density map is paired with the count heatmap, which prints every number. This helps screen readers and anyone who wants exact values. |
 | Works on a phone | On narrow screens the top bar collapses to one row of icon buttons. |
 
 ## Charts
 
 | Page | Chart | Category |
 |---|---|---|
-| Where in the world | Top regions bar chart, world map of M6+ quakes | Amounts, geographic |
-| How strong, how deep | Magnitude histogram, depth vs. magnitude scatter | Distribution, relationship |
-| Over time | Weekly counts line chart with the biggest spikes labeled; monthly bars above or below a typical month | Trend, deviation |
+| World | Top regions bar chart, world map of M6+ quakes | Amounts, geographic |
+| Strength | Magnitude histogram, depth vs. magnitude scatter | Distribution, relationship |
+| Time | Weekly counts line chart with the biggest spikes labeled; monthly bars above or below a typical month | Trend, deviation |
 | US heatmap | Density map, place-by-strength heatmap, Permian yearly bars | Geographic, amounts |
-| Check a city | Map of nearby quakes, city comparison bar chart | Geographic, amounts |
+| Your city | Map of nearby quakes, city comparison bar chart | Geographic, amounts |
 | What's next | Time-lapse map of 100 simulated quakes, with ranges from 1,000 simulated runs | Geographic, uncertainty |
 
 ## Limits
@@ -111,7 +113,7 @@ pytest -q
 ```
 
 The tests draw every page under six filter settings (including "no quakes left" and "only one
-week") plus checks for navigation, saved settings and the log switch. They use a made-up catalog,
+week") plus checks for navigation, saved settings, the log switch and the simulation (its rate, and that new quakes land near past ones). They use a made-up catalog,
 so they need no AWS access, and GitHub Actions runs them on every push.
 
 ## Files
@@ -119,8 +121,8 @@ so they need no AWS access, and GitHub Actions runs them on every push.
 | File | What it does |
 |---|---|
 | `app.py` | The pages and navigation |
-| `data.py` | Loads the catalog from S3 (cached); the places, cities and fault line the app uses |
-| `charts.py` | The seismogram strip and the US count heatmap |
+| `data.py` | Loads the catalog from S3 (cached); the places, cities and fault line the app uses; the "What's next" simulation |
+| `charts.py` | The seismogram strip, the US count heatmap and the What's next time lapse |
 | `theme.py` | Color palette, chart styling and page CSS |
 | `tests/` | Page and helper tests on made-up data |
 | `fetch_data.py` | Pulls and cleans the USGS data (`--reprocess` re-labels the saved CSV without downloading) |

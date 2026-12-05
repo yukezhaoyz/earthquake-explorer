@@ -28,7 +28,7 @@ st.markdown(PAGE_CSS, unsafe_allow_html=True)
 
 
 # ---------------------------------------------------------------- text helpers
-def chapter(num, kicker, headline):
+def chapter(headline):
     """Page header: the finding as the headline (the top bar already names the page)."""
     st.markdown(
         f'<div class="chapter"><h3>{headline}</h3></div>',
@@ -194,7 +194,7 @@ def page_intro():
 
 # ---------------------------------------------------------------- page: amounts
 def page_world():
-    chapter("01", "Where in the world", "A handful of places get most of the world's earthquakes")
+    chapter("A handful of places get most of the world's earthquakes")
     left, right = st.columns([2, 3])
 
     with left:
@@ -262,7 +262,7 @@ def page_world():
 
 # ---------------------------------------------------------------- page: distributions
 def page_strength():
-    chapter("02", "How strong, how deep", "Big quakes are rare, and most happen close to the surface")
+    chapter("Big quakes are rare, and most happen close to the surface")
     left, right = st.columns(2)
 
     with left:
@@ -307,7 +307,7 @@ def page_strength():
 
 # ---------------------------------------------------------------- page: trend
 def page_time():
-    chapter("03", "Over time", "Activity comes in spikes, not a steady drift")
+    chapter("Activity comes in spikes, not a steady drift")
     series = st.segmented_control(
         "Show", ["Worldwide (M4.5+)", "United States (M2.5+)"],
         key="series",
@@ -377,7 +377,7 @@ def page_time():
 
 # ---------------------------------------------------------------- page: US heatmaps
 def page_us():
-    chapter("04", "US heatmap", "Which parts of the US get hit most, at each strength?")
+    chapter("Which parts of the US get hit most, at each strength?")
     area = st.segmented_control(
         "Region", list(US_VIEWS), key="area"
     ) or "Lower 48"
@@ -494,7 +494,7 @@ def page_us():
 
 # ---------------------------------------------------------------- page: check a city
 def page_city():
-    chapter("05", "Check a city", "How much does the ground move near a city?")
+    chapter("How much does the ground move near a city?")
     c_pick, c_rad = st.columns([3, 2], gap="large")
     city = c_pick.selectbox("City", list(CITIES), key="city")
     radius = c_rad.slider("Radius (km)", 25, 300, step=25, key="radius")
@@ -582,7 +582,7 @@ def new_simulation():
 
 
 def page_next():
-    chapter("06", "What's next", "What might the next 100 earthquakes look like?")
+    chapter("What might the next 100 earthquakes look like?")
     seed = st.session_state.get("sim_seed", 1)
     sim = simulate_next(world, n=100, seed=seed)
     runs = simulate_many(world, n=100, runs=1000)
@@ -621,24 +621,21 @@ def page_next():
 
 # ---------------------------------------------------------------- page: takeaways
 def page_takeaways():
-    chapter("06", "Wrap-up", "What I learned")
+    chapter("What I learned")
 
     # Each card says what a finding means, not what a chart already showed.
     takeaways = [
         (":material/my_location:", "Location matters more than timing",
          "Shaking concentrates in a few places and big quakes are rare, so where you live "
-         "decides your risk far more than what year it is.",
-         "Where in the world · How strong · Over time"),
+         "decides your risk far more than what year it is."),
         (":material/oil_barrel:", "People can make the ground shake",
          "With no plate boundary nearby, the Permian Basin rivals California for small quakes, "
-         "and its count has fallen since Texas began limiting wastewater injection.",
-         "US heatmap → Lower 48"),
+         "and its count has fallen since Texas began limiting wastewater injection."),
         (":material/volume_off:", "Quiet isn't safe",
          "Cascadia is silent because it's locked. The fault with the fewest quakes may hold the "
-         "biggest one.",
-         "US heatmap → Pacific Northwest"),
+         "biggest one."),
     ]
-    for col, (icon, head, body, where) in zip(st.columns(3), takeaways):
+    for col, (icon, head, body) in zip(st.columns(3), takeaways):
         with col.container(border=True, height="stretch"):
             st.markdown(f"**{icon} {head}**")
             st.markdown(body)
@@ -654,10 +651,10 @@ def page_takeaways():
     - **Counts aren't damage.** They show how often the ground shook, not how much harm it did.
     - **Detection isn't even.** Dense sensor networks (California, Alaska) catch more small quakes.
     - **Shapes are approximate:** the Permian Basin box and the Cascadia fault line.
-- **Depth:** many shallow quakes sit at exactly 10 km, a USGS default used when depth can't
-  be pinned down.
-- **Short window:** four years is too short to call a long-term trend, and the Permian
-  decline lines up with Texas's injection limits in time but can't prove cause.
+    - **Depth:** many shallow quakes sit at exactly 10 km, a USGS default used when depth can't
+      be pinned down.
+    - **Short window:** four years is too short to call a long-term trend, and the Permian
+      decline lines up with Texas's injection limits in time but can't prove cause.
     - **Street-style maps stretch the north.** The US and city maps use Web Mercator tiles, which
       enlarge Alaska, so compare places with the heatmap's counts, not the map's shading. The
       world map uses the Natural Earth projection instead.
@@ -670,6 +667,7 @@ def page_takeaways():
     - **Blue, light to dark** means more: more quakes, or stronger ones.
     - **Orange vs. purple** means above or below a typical month; pale means about normal.
     - **Red** marks the one thing to look at, and always comes with a label.
+    - **On the What's next map**, a new quake starts red and fades to blue as it ages.
 
     Every color pair is checked for color blindness, and numbers are printed wherever color carries a value.
     """
