@@ -479,6 +479,7 @@ def page_us():
                                       textposition="outside", cliponaxis=False,
                                       textfont=dict(color=TEXT),
                                       hovertemplate="%{x}: %{y:,} quakes<extra></extra>")
+                    fig.update_yaxes(range=[0, yearly.max() * 1.18])  # room for the labels
                     st.plotly_chart(style(fig, 280), width="stretch", config=CHART_CONFIG)
     if area == "Pacific Northwest":
         with st.container(border=True):
@@ -564,6 +565,8 @@ def page_city():
         # Color is not the only cue: the chosen city's label is also bold.
         fig.update_yaxes(tickmode="array", tickvals=list(counts.index),
                          ticktext=[f"<b>{n}</b>" if n == city else n for n in counts.index])
+        # Room on the right so the longest bar's count isn't cut off at the edge.
+        fig.update_xaxes(range=[0, max(counts.max(), 1) * 1.15])
         st.plotly_chart(style(fig, 480), width="stretch", config=CHART_CONFIG)
 
     rank = int((counts > counts[city]).sum()) + 1
