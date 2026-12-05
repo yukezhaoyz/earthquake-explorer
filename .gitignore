@@ -1,0 +1,22 @@
+# Secrets: never commit these
+.env
+.aws/
+*.pem
+.streamlit/secrets.toml
+*accessKeys*.csv
+*credentials*.csv
+
+# Data lives in S3, not in the repo
+data/
+
+# Python
+venv/
+.venv/
+__pycache__/
+
+# macOS
+.DS_Store
+.pytest_cache/
+
+# Private notes, not for the repo
+AI_USE_DISCLOSURE_DRAFT.md

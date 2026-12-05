@@ -1,0 +1,17 @@
+[theme]
+base = "light"
+primaryColor = "#151515"
+backgroundColor = "#fbfcfc"
+secondaryBackgroundColor = "#ffffff"
+textColor = "#151515"
+borderColor = "#dbe4e8"
+linkColor = "#c62828"
+baseFontSize = 16
+baseRadius = "2px"
+font = "IBM Plex Sans:https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+headingFont = "IBM Plex Sans:https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+codeFont = "IBM Plex Mono:https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap"
+
+[client]
+# Hide the developer menu (Deploy, settings) from visitors.
+toolbarMode = "minimal"
