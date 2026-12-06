@@ -32,8 +32,9 @@ PERMIAN_BOX = (30.5, 33.8, -105.5, -101.0)  # (lat min, lat max, lon min, lon ma
 CASCADIA = [(40.4, -124.7), (41.5, -124.8), (43.0, -125.0), (44.5, -125.2), (46.0, -125.3),
             (47.5, -125.8), (48.5, -126.4), (49.3, -127.2), (50.0, -127.9), (50.6, -128.6)]
 
-# Cities for the "Your city" page: (lat, lon). All sit where the data goes down to M2.5,
-# so their counts are comparable. Boston is there for contrast (Northeastern's home campus).
+# Cities for the "Your city" page: (lat, lon). All sit inside the area where the data goes down
+# to M2.5, though BC is only partly covered (the page notes this). Boston is there for contrast
+# (Northeastern's home campus).
 CITIES = {
     "Vancouver, BC": (49.2827, -123.1207),
     "Victoria, BC": (48.4284, -123.3656),
@@ -54,7 +55,7 @@ CITIES = {
 
 @st.cache_data(ttl="1d", show_spinner="Loading earthquake data from S3...")
 def load_data():
-    """Download the CSV from S3 once; Streamlit reuses it on every interaction."""
+    """Download the CSV from S3 once, and Streamlit reuses it on every interaction."""
     s3 = boto3.client("s3", region_name=REGION)
     obj = s3.get_object(Bucket=BUCKET_NAME, Key=FILE_KEY)
     df = pd.read_csv(obj["Body"])

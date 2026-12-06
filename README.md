@@ -1,6 +1,6 @@
 # Where Does the Ground Shake?
 
-An interactive look at four years of earthquakes (2022-2025): where they happen, how strong they
+An interactive look at four years of earthquakes (2022-2025), showing where they happen, how strong they
 usually are, which parts of the US get hit most, and what's going on under the Pacific Northwest.
 
 **Live app:** https://earthquake-explorer.onrender.com/
@@ -8,16 +8,16 @@ usually are, which parts of the US get hit most, and what's going on under the P
 [![tests](https://github.com/yukezhaoyz/earthquake-explorer/actions/workflows/tests.yml/badge.svg)](https://github.com/yukezhaoyz/earthquake-explorer/actions/workflows/tests.yml)
 
 > It runs on Render's free tier, which sleeps when nobody has visited for a while. If the page
-> is blank at first, give it about 30 seconds to wake up; after that it's fast.
+> is blank at first, give it about 30 seconds to wake up. After that it's fast.
 
 <!-- Add a screenshot: save one as docs/app.png and uncomment the next line. -->
 <!-- ![The app's world view](docs/app.png) -->
 
 ## Why I made this
 
-Having spent the past several years in the Pacific Northwest, what I love most about it is the nature:
-the volcanoes, the rainforests, the wild coast. Much of it was built by one fault, Cascadia, so I
-wanted to know how much the ground under it really moves.
+Having spent the past several years in the Pacific Northwest, what I love most about it is the nature,
+from the volcanoes and rainforests to the wild coast. The volcanoes and coastal mountains were shaped
+by one fault, Cascadia, so I wanted to know how much the ground under it really moves.
 
 ## What it found
 
@@ -56,9 +56,9 @@ Streamlit app on Render
 |---|---|
 | M4.5+ worldwide, M2.5+ in the US | Small quakes are only recorded reliably where sensor networks are dense, so mixing the two would make the US look far shakier than it is. |
 | A normal axis first, a log view on request | The magnitude histogram opens on a normal (linear) axis anyone can read. The biggest quakes are then too small to see, so a "Zoom in on rare big quakes" switch flips to a log axis, labeled "each gridline = 10x more". |
-| Heatmap colors step by powers of 10 | Counts range from 1 to tens of thousands, so color steps at 1, 10, 100, 1,000; the legend shows those real numbers and every cell prints its exact count. |
+| Heatmap colors step by powers of 10 | Counts range from 1 to tens of thousands, so color steps at 1, 10, 100 and 1,000. The legend shows those real numbers, and every cell prints its exact count. |
 | Palette type follows the data | Counts and magnitudes are ordered with no midpoint, so they use the **sequential** ColorBrewer YlGnBu. Months above or below a typical month have a real midpoint (zero), so that chart uses the **diverging** ColorBrewer PuOr. No chart colors by category, so there's no qualitative palette. |
-| One red for "look here" | A single pre-attentive highlight marks the Permian box, the Cascadia line, the biggest quakes and the selected city, always with a text label. Blue data and red stay distinct for all three kinds of color blindness. The one exception is the What's next time lapse, where a new quake starts red and fades to blue as it ages; its legend says so. |
+| One red for "look here" | A single pre-attentive highlight marks the Permian box, the Cascadia line, the biggest quakes and the selected city, always with a text label. Blue data and red stay distinct for all three kinds of color blindness. The one exception is the What's next time lapse, where a new quake starts red and fades to blue as it ages, and its legend says so. |
 | Contrast checked against WCAG | Text is 4.5:1 or more (heatmap numbers switch between black and white per cell). Chart marks are 3:1 or more. |
 | Never color alone | Heatmap cells print their counts, map dots use both size and color, and the selected city is bold as well as highlighted. |
 | One page at a time: intro, then world → strength → time → US → one city → what's next → takeaways, with Back/Next and arrow keys | "Overview first, zoom and filter, details on demand": one Filters menu drives every page, hover shows exact values, and each page remembers its own settings. |
@@ -70,9 +70,10 @@ Streamlit app on Render
 
 | Page | Chart | Category |
 |---|---|---|
+| Intro | Seismogram strip of weekly worldwide counts | Trend |
 | World | Top regions bar chart, world map of M6+ quakes | Amounts, geographic |
 | Strength | Magnitude histogram, depth vs. magnitude scatter | Distribution, relationship |
-| Time | Weekly counts line chart with the biggest spikes labeled; monthly bars above or below a typical month | Trend, deviation |
+| Time | Weekly counts line chart with the biggest spikes labeled, and monthly bars above or below a typical month | Trend, deviation |
 | US heatmap | Density map, place-by-strength heatmap, Permian yearly bars | Geographic, amounts |
 | Your city | Map of nearby quakes, city comparison bar chart | Geographic, amounts |
 | What's next | Time-lapse map of 100 simulated quakes, with ranges from many simulated runs | Geographic, uncertainty |
@@ -97,7 +98,7 @@ Streamlit app on Render
 ```bash
 python -m venv venv && source venv/bin/activate
 pip install -r requirements.txt
-aws configure                      # once, with your own key; never commit it
+aws configure                      # once, with your own key, and never commit it
 python fetch_data.py               # writes data/earthquakes_2022_2025.csv
 python upload_to_s3.py             # uploads it to your bucket
 streamlit run app.py
@@ -121,7 +122,7 @@ so they need no AWS access, and GitHub Actions runs them on every push.
 | File | What it does |
 |---|---|
 | `app.py` | The pages and navigation |
-| `data.py` | Loads the catalog from S3 (cached); the places, cities and fault line the app uses; the "What's next" simulation |
+| `data.py` | Loads the catalog from S3 (cached), plus the places, cities and fault line the app uses and the "What's next" simulation |
 | `charts.py` | The seismogram strip, the US count heatmap and the What's next time lapse |
 | `theme.py` | Color palette, chart styling and page CSS |
 | `tests/` | Page and helper tests on made-up data |

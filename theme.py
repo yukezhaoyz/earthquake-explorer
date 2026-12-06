@@ -4,8 +4,9 @@ Look and feel: the color palette, chart styling and page CSS.
 Color is picked by what the data is, then checked:
   Sequential (ordered, no midpoint): counts and magnitudes -> ColorBrewer YlGnBu.
   Diverging (a real midpoint): months above/below a typical month -> ColorBrewer PuOr.
-  Qualitative (unordered categories): not needed; no chart colors by category.
-  Highlight: one red for "look here", always paired with a text label.
+  Qualitative (unordered categories): not needed, since no chart colors by category.
+  Highlight: one red for "look here", always paired with a text label. The one exception is
+  the What's next time lapse, where a new quake starts red and fades to blue as it ages.
 Every pair was checked in a color-blindness simulation and against WCAG contrast
 (4.5:1 for text, 3:1 for chart marks). The page itself is graph paper with ink text,
 so the data colors stand out.
@@ -19,7 +20,7 @@ TEXT_2 = "#55554f"
 # ColorBrewer YlGnBu, 7 classes: light = few, dark = many. Colorblind-safe per ColorBrewer.
 RAMP = ["#ffffcc", "#c7e9b4", "#7fcdbb", "#41b6c4", "#1d91c0", "#225ea8", "#0c2c84"]
 MARK = RAMP[5]  # single-series marks (bars, lines, dots) take a strong step of the same ramp
-# ColorBrewer PuOr, reversed so purple = fewer than typical, orange = more; neutral midpoint.
+# ColorBrewer PuOr, reversed so purple = fewer than typical, orange = more, with a neutral midpoint.
 DIVERGING = ["#542788", "#998ec3", "#d8daeb", "#f7f7f7", "#fee0b6", "#f1a340", "#b35806"]
 ACCENT = "#c62828"  # highlight only: reference lines, selected city, labeled quakes
 MUTED = "#8a8a85"  # context bars: quiet, but still 3:1 against the page

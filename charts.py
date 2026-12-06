@@ -1,6 +1,6 @@
 """
-Chart builders that don't depend on the page: the seismogram strip, the map dot sizes and
-the US count heatmap.
+Chart builders that don't depend on the page: the seismogram strip, the map dot sizes,
+the US count heatmap and the What's next time lapse.
 """
 
 import json
@@ -72,7 +72,7 @@ def grid_heatmap(grid, title):
     fig = go.Figure(go.Heatmap(
         z=z, x=[b.split(" (")[0] for b in BANDS], y=grid.index, customdata=grid.values,
         colorscale=[[i / 6, c] for i, c in enumerate(RAMP)], zmin=0, xgap=2, ygap=2,
-        # Color steps by powers of 10 so Alaska's thousands don't wash out everything else;
+        # Color steps by powers of 10 so Alaska's thousands don't wash out everything else,
         # the legend shows real counts, and every cell prints its exact number anyway.
         colorbar=dict(title=dict(text="Quakes", font=dict(size=12)), thickness=10, len=0.6,
                       outlinewidth=0, tickvals=[np.log10(v + 1) for v in (1, 10, 100, 1000, 10000)],

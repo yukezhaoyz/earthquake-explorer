@@ -5,7 +5,7 @@ Run with:  streamlit run app.py
 
   data.py    loads the USGS catalog from S3 (cached) and defines the places it looks at
   theme.py   palette, chart styling and page CSS
-  charts.py  the seismogram strip and the US count heatmap
+  charts.py  the seismogram strip, the US count heatmap and the What's next time lapse
   app.py     the pages and navigation (this file)
 """
 
@@ -72,7 +72,7 @@ except Exception as err:  # keep the page readable if S3 is unreachable
 
 # ---------------------------------------------------------------- navigation
 # The page works like a slide deck: one title slide, five chart slides, one closing slide.
-# Back / Next (or the arrow keys) move between them; the filters sit in a popover in the top
+# Back / Next (or the arrow keys) move between them, and the filters sit in a popover in the top
 # bar so they apply to every slide without taking up room.
 SLIDES = ["Intro", "World", "Strength", "Time", "US heatmap", "Your city", "What's next",
           "What I learned"]
@@ -82,7 +82,7 @@ if "slide" not in st.session_state:
 
 # In-page settings (a slider on one page, the chosen city on another). Streamlit forgets a
 # widget's value once the widget isn't drawn, so the defaults live in session state and every
-# value is saved again on each run; that way a page looks the same when you come back to it.
+# value is saved again on each run, so a page looks the same when you come back to it.
 PAGE_SETTINGS = {"top_n": 12, "hist_scale": "Normal scale", "series": "Worldwide (M4.5+)",
                  "area": "Lower 48", "city": "Vancouver, BC", "radius": 100}
 for _key, _default in PAGE_SETTINGS.items():
@@ -116,7 +116,7 @@ with st.container(key="topbar"):
         )
         mag_range = st.slider(
             "Magnitude range", min_value=2.5, max_value=9.0, value=(2.5, 9.0), step=0.1,
-            help="Magnitude is logarithmic: each whole step is a much bigger quake.",
+            help="Magnitude is logarithmic, so each whole step is a much bigger quake.",
             key="mag_range",
         )
         st.caption("These filters apply to every page.")
@@ -173,9 +173,10 @@ def page_intro():
                     unsafe_allow_html=True)
         st.markdown(
             '<div class="note"><h4>Why I made this</h4><p>Having spent the past several years '
-            "in the Pacific Northwest, what I love most about it is the nature: the volcanoes, "
-            "the rainforests, the wild coast. Much of it was built by one fault, "
-            "<b>Cascadia</b>, so I wanted to know how much the ground under it really "
+            "in the Pacific Northwest, what I love most about it is the nature, from the "
+            "volcanoes and rainforests to the wild coast. The volcanoes and coastal mountains "
+            "were shaped by one fault, <b>Cascadia</b>, so I wanted to know how much the "
+            "ground under it really "
             "moves.</p></div>",
             unsafe_allow_html=True,
         )
@@ -301,7 +302,7 @@ def page_strength():
         fig.update_yaxes(autorange="reversed")  # deeper = lower, like the real Earth
         st.plotly_chart(style(fig), width="stretch", config=CHART_CONFIG)
         deep_share = (world["depth"] > 300).mean()
-        points(f"Only **{deep_share:.0%}** start very deep (over 300 km); darker areas are "
+        points(f"Only **{deep_share:.0%}** start very deep (over 300 km). Darker areas are "
                "overlapping dots.")
 
 
@@ -325,7 +326,7 @@ def page_time():
                       hovertemplate="Week of %{x|%b %d, %Y}: %{y:,} quakes<extra></extra>")
     fig.update_yaxes(rangemode="tozero")
 
-    # Label the three largest quakes in the selection; their aftershocks cause the spikes.
+    # Label the three largest quakes in the selection, whose aftershocks cause the spikes.
     for _, q in subset.nlargest(3, "mag").iterrows():
         week = q["time"].to_period("W").end_time.normalize()
         y = weekly.loc[weekly["time"].dt.normalize() == week, "quakes"]
@@ -336,7 +337,7 @@ def page_time():
             bgcolor=PANEL,
         )
     st.plotly_chart(style(fig, 440), width="stretch", config=CHART_CONFIG)
-    points("Each spike is **one large quake plus its aftershocks**; between spikes the count "
+    points("Each spike is **one large quake plus its aftershocks**, and between spikes the count "
            "barely moves.")
 
     # Diverging data: each month compared with a typical month. Zero is a meaningful midpoint,
@@ -434,7 +435,7 @@ def page_us():
             notes("Exact counts for each place are in the table beside this map.")
 
     with right:
-        # Pacific NW compares its own areas; otherwise every US state/region is compared,
+        # Pacific NW compares its own areas. Otherwise every US state/region is compared,
         # so Alaska vs California stays visible whichever map is shown.
         grid_src = region_df if area == "Pacific Northwest" else us.assign(row=us["region"])
         if grid_src.empty:
@@ -457,8 +458,8 @@ def page_us():
             with text_col:
                 points(
                     f"**{len(permian):,}** quakes in the red box vs **{ca:,}** in all of "
-                    "California, with no plate boundary nearby. The likely cause is oil and gas "
-                    "wastewater pumped deep underground.",
+                    "California, with no plate boundary nearby. Texas regulators link quakes in "
+                    "this area to oil and gas wastewater pumped deep underground.",
                 )
                 if len(yearly) >= 2 and yearly.iloc[-1] < yearly.iloc[0]:
                     points(
@@ -667,7 +668,7 @@ def page_takeaways():
         st.markdown(
             """
     - **Blue, light to dark** means more: more quakes, or stronger ones.
-    - **Orange vs. purple** means above or below a typical month; pale means about normal.
+    - **Orange vs. purple** means above or below a typical month, and pale means about normal.
     - **Red** marks the one thing to look at, and always comes with a label.
     - **On the What's next map**, a new quake starts red and fades to blue as it ages.
 

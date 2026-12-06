@@ -88,7 +88,7 @@ def test_aftershocks_are_set_aside():
     t0 = pd.Timestamp("2024-01-01")
     frame = pd.DataFrame({
         "time": [t0, t0 + pd.Timedelta(days=2), t0 + pd.Timedelta(days=3)],
-        "latitude": [38.0, 38.2, -20.0],    # second is next to the first; third is far away
+        "latitude": [38.0, 38.2, -20.0],    # second is next to the first, third is far away
         "longitude": [142.0, 142.1, -70.0],
         "mag": [7.5, 5.0, 5.0],
     })

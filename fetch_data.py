@@ -81,7 +81,7 @@ def fetch(year, min_mag, box=None):
 
 
 def region_from_place(place):
-    """'12 km NNE of Ridgecrest, CA' -> 'California'; 'Fiji region' -> 'Fiji'."""
+    """'12 km NNE of Ridgecrest, CA' -> 'California', 'Fiji region' -> 'Fiji'."""
     if not isinstance(place, str):
         return "Unknown"
     for name, region in NAMED_EVENTS.items():
