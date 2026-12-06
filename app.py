@@ -650,20 +650,16 @@ def page_takeaways():
         st.markdown(
             """
     - **Scope:** every M4.5+ earthquake worldwide and every M2.5+ earthquake in the US and the
-      Pacific Northwest, 2022 to 2025. Smaller quakes aren't recorded evenly around the world, so
-      the worldwide charts stop at M4.5.
+      Pacific Northwest, 2022 to 2025. Small quakes aren't recorded evenly, since dense sensor
+      networks (California, Alaska) catch more, so the worldwide charts stop at M4.5.
     - **Pipeline:** USGS ComCat API → `fetch_data.py` → AWS S3 (about 9 MB) → this app, which
       reads it at runtime. Quarry blasts and explosions are excluded.
     - **Counts aren't damage.** They show how often the ground shook, not how much harm it did.
-    - **Detection isn't even.** Dense sensor networks (California, Alaska) catch more small quakes.
-    - **Shapes are approximate:** the Permian Basin box and the Cascadia fault line.
-    - **Depth:** many shallow quakes share the same default depth, used when the real depth
-      can't be pinned down.
     - **Short window:** four years is too short to call a long-term trend, and the Permian
       decline lines up with Texas's injection limits in time but can't prove cause.
-    - **Street-style maps stretch the north.** The US and city maps use Web Mercator tiles, which
-      enlarge Alaska, so compare places with the heatmap's counts, not the map's shading. The
-      world map uses the Natural Earth projection instead.
+    - **Shapes and maps are approximate.** The Permian box and the Cascadia line are rough
+      outlines, and the US and city maps stretch the far north, so compare places by the
+      heatmap's counts.
     """
         )
 

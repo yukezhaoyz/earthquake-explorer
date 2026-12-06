@@ -79,19 +79,18 @@ Streamlit app on Render
 
 ## Limits
 
-- Counts show how often the ground shook, not how much damage it did.
-- Detection isn't even: dense networks (California, Alaska) catch more small quakes, and quakes
-  in Canada may be under-counted, since this is a US catalog.
-- The Permian box and the Cascadia line are approximate shapes.
-- The US and city maps use Web Mercator tiles, which stretch Alaska; the heatmap's counts are the
-  fair comparison. The world map uses the Natural Earth projection.
+- Small quakes aren't recorded evenly, since dense sensor networks (California, Alaska) catch
+  more, so the worldwide charts stop at M4.5.
+- Counts show how often the ground shook, not how much harm it did.
+- Four years is too short to call a long-term trend, and the Permian decline lines up with
+  Texas's injection limits in time but can't prove cause.
+- The Permian box and the Cascadia line are rough outlines, and the US and city maps stretch the
+  far north, so compare places by the heatmap's counts.
 - "What's next" shows one possible future, not a forecast. New quakes arrive at the average
   rate in the data. Each is based on a past quake, with areas of repeated activity chosen more
   often and aftershocks of large quakes removed first. Each new quake is placed between its source
   quake and a nearby past quake, so it follows the fault, and has about the same magnitude. Real
   earthquakes cluster in bursts, so actual activity is less even than this.
-- The Permian trend lines up in time with Texas's injection limits, but four years of counts can't
-  prove cause.
 
 ## Run it locally
 
