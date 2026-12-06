@@ -116,7 +116,7 @@ with st.container(key="topbar"):
         )
         mag_range = st.slider(
             "Magnitude range", min_value=2.5, max_value=9.0, value=(2.5, 9.0), step=0.1,
-            help="Magnitude is logarithmic: each whole step is about 32x more energy.",
+            help="Magnitude is logarithmic: each whole step is a much bigger quake.",
             key="mag_range",
         )
         st.caption("These filters apply to every page.")
@@ -287,7 +287,7 @@ def page_strength():
         st.plotly_chart(style(fig), width="stretch", config=CHART_CONFIG)
         big = (world["mag"] >= 7).sum()
         points(f"The typical quake (median) is **M{world['mag'].median():.1f}**. Each step up in "
-               f"magnitude is about **10x rarer**: only **{big:,}** reached M7+"
+               f"magnitude is much rarer: only **{big:,}** reached M7+"
                + ("." if zoom else ", too few to see at this scale."))
 
     with right:
@@ -301,7 +301,7 @@ def page_strength():
         fig.update_yaxes(autorange="reversed")  # deeper = lower, like the real Earth
         st.plotly_chart(style(fig), width="stretch", config=CHART_CONFIG)
         deep_share = (world["depth"] > 300).mean()
-        points(f"Only **{deep_share:.0%}** start deeper than 300 km; darker areas are "
+        points(f"Only **{deep_share:.0%}** start very deep (over 300 km); darker areas are "
                "overlapping dots.")
 
 
@@ -485,8 +485,8 @@ def page_us():
         with st.container(border=True):
             st.markdown("##### :material/volume_off: Spotlight: the quiet fault")
             points(
-                "**The red line** is the Cascadia Subduction Zone, which caused an estimated "
-                "magnitude-9 quake in January 1700. Very few quakes sit on it.",
+                "**The red line** is the Cascadia Subduction Zone, which has caused very "
+                "large quakes in the past. Very few quakes sit on it.",
                 "**Why so quiet:** it's **locked**, storing strain instead of releasing it in "
                 "small quakes ([Pacific Northwest Seismic Network]"
                 "(https://pnsn.org/outreach/earthquakesources/csz)).",
@@ -576,7 +576,7 @@ def page_city():
         with st.expander(f"View as table: the 5 strongest quakes near {city.split(',')[0]}"):
             quake_table(near.nlargest(5, "mag"), with_distance=True)
     if city.endswith("BC"):
-        notes("BC is under-counted below M4; the USGS catalog only partly covers Canada.")
+        notes("Quakes in BC may be under-counted, since this is a US catalog.")
 
 
 # ---------------------------------------------------------------- page: what's next
@@ -592,20 +592,23 @@ def page_next():
     # Fixed size on purpose: the map is drawn at one resolution and never rescales.
     st.iframe(timelapse_html(sim), width=TIMELAPSE_W + 4, height=600)
     rate = quakes_per_hour(world) * 24
+    method = [
+        ("Timing", f"new quakes arrive at the average rate in the filtered data, about "
+                   f"{rate:.0f} per day."),
+        ("Location", "each new quake is based on a past quake. Areas with repeated activity are "
+                     "chosen more often than isolated events."),
+        ("Aftershocks", "aftershocks of large quakes are removed first, so one major event "
+                        "doesn't overstate how active its area is."),
+        ("Fault lines", "each new quake is placed between its source quake and a nearby past "
+                        "quake, so it follows the fault, and has about the same magnitude."),
+        ("Ranges", "the figures below come from repeating the simulation many times. Real "
+                   "earthquakes cluster in bursts, so actual activity is less even than this."),
+    ]
     st.markdown(
-        f'<p class="method"><b>How these simulations work.</b> Earthquakes can\'t be predicted '
-        f"one by one, so this page simulates instead of forecasting. Arrival times follow the "
-        f"average rate in the filtered data, about {rate:.0f} M4.5+ quakes a day, as a random "
-        f"(Poisson) process. To choose places, aftershocks are first set aside using "
-        f"Gardner-Knopoff windows, so one long sequence, like the thousands of aftershocks "
-        f"after the 2025 M8.8 Kamchatka quake, doesn't count as a permanently busy fault. Each "
-        f"remaining past quake is then weighted by how many others struck within about "
-        f"100 km, the smoothed-seismicity idea behind USGS hazard maps, so faults that shake "
-        f"again and again are picked more often than one-off quakes in the open ocean. A new "
-        f"quake lands between two nearby past quakes, so it follows the line of the fault, and "
-        f"takes the magnitude of the past quake it was drawn from. The ranges below come from "
-        f"1,000 runs. The model leaves out aftershock bursts, so real quakes arrive in "
-        f"clumpier groups.</p>",
+        '<div class="method"><b>How the simulation works</b><p>Earthquakes can\'t be predicted '
+        "one at a time, so this page shows one possible future rather than a forecast.</p><ul>"
+        + "".join(f"<li><b>{label}:</b> {text}</li>" for label, text in method)
+        + "</ul></div>",
         unsafe_allow_html=True,
     )
     left, right = st.columns([3, 2], gap="large", vertical_alignment="center")
@@ -614,7 +617,7 @@ def page_next():
         points(
             f"At about **{rate:.0f} M4.5+ quakes a day**, the next 100 "
             f"usually arrive within **{lo:.1f} to {hi:.1f} days**.",
-            f"In **{(runs['biggest'] >= 7).mean():.0%}** of 1,000 simulated runs, at least one "
+            f"In **{(runs['biggest'] >= 7).mean():.0%}** of the simulated runs, at least one "
             "of the 100 reached **M7+**.",
         )
     with right:
@@ -654,8 +657,8 @@ def page_takeaways():
     - **Counts aren't damage.** They show how often the ground shook, not how much harm it did.
     - **Detection isn't even.** Dense sensor networks (California, Alaska) catch more small quakes.
     - **Shapes are approximate:** the Permian Basin box and the Cascadia fault line.
-    - **Depth:** many shallow quakes sit at exactly 10 km, a USGS default used when depth can't
-      be pinned down.
+    - **Depth:** many shallow quakes share the same default depth, used when the real depth
+      can't be pinned down.
     - **Short window:** four years is too short to call a long-term trend, and the Permian
       decline lines up with Texas's injection limits in time but can't prove cause.
     - **Street-style maps stretch the north.** The US and city maps use Web Mercator tiles, which

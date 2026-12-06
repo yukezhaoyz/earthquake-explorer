@@ -56,7 +56,7 @@ Streamlit app on Render
 |---|---|
 | M4.5+ worldwide, M2.5+ in the US | Small quakes are only recorded reliably where sensor networks are dense, so mixing the two would make the US look far shakier than it is. |
 | A normal axis first, a log view on request | The magnitude histogram opens on a normal (linear) axis anyone can read. The biggest quakes are then too small to see, so a "Zoom in on rare big quakes" switch flips to a log axis, labeled "each gridline = 10x more". |
-| Heatmap colors step by powers of 10 | Counts range from 1 to over 20,000, so color steps at 1, 10, 100, 1,000; the legend shows those real numbers and every cell prints its exact count. |
+| Heatmap colors step by powers of 10 | Counts range from 1 to tens of thousands, so color steps at 1, 10, 100, 1,000; the legend shows those real numbers and every cell prints its exact count. |
 | Palette type follows the data | Counts and magnitudes are ordered with no midpoint, so they use the **sequential** ColorBrewer YlGnBu. Months above or below a typical month have a real midpoint (zero), so that chart uses the **diverging** ColorBrewer PuOr. No chart colors by category, so there's no qualitative palette. |
 | One red for "look here" | A single pre-attentive highlight marks the Permian box, the Cascadia line, the biggest quakes and the selected city, always with a text label. Blue data and red stay distinct for all three kinds of color blindness. The one exception is the What's next time lapse, where a new quake starts red and fades to blue as it ages; its legend says so. |
 | Contrast checked against WCAG | Text is 4.5:1 or more (heatmap numbers switch between black and white per cell). Chart marks are 3:1 or more. |
@@ -75,20 +75,21 @@ Streamlit app on Render
 | Time | Weekly counts line chart with the biggest spikes labeled; monthly bars above or below a typical month | Trend, deviation |
 | US heatmap | Density map, place-by-strength heatmap, Permian yearly bars | Geographic, amounts |
 | Your city | Map of nearby quakes, city comparison bar chart | Geographic, amounts |
-| What's next | Time-lapse map of 100 simulated quakes, with ranges from 1,000 simulated runs | Geographic, uncertainty |
+| What's next | Time-lapse map of 100 simulated quakes, with ranges from many simulated runs | Geographic, uncertainty |
 
 ## Limits
 
 - Counts show how often the ground shook, not how much damage it did.
-- Detection isn't even: dense networks (California, Alaska) catch more small quakes, and the USGS
-  catalog only partly covers Canada below M4.
+- Detection isn't even: dense networks (California, Alaska) catch more small quakes, and quakes
+  in Canada may be under-counted, since this is a US catalog.
 - The Permian box and the Cascadia line are approximate shapes.
 - The US and city maps use Web Mercator tiles, which stretch Alaska; the heatmap's counts are the
   fair comparison. The world map uses the Natural Earth projection.
-- "What's next" is a simulation, not a forecast. Quakes arrive at the past rate (a Poisson
-  process). Places come from past quakes after removing aftershocks (Gardner-Knopoff windows),
-  weighted toward busy fault zones (smoothed seismicity), and each new quake lands between two
-  nearby past ones so it follows the fault. Real aftershock bursts are left out.
+- "What's next" shows one possible future, not a forecast. New quakes arrive at the average
+  rate in the data. Each is based on a past quake, with areas of repeated activity chosen more
+  often and aftershocks of large quakes removed first. Each new quake is placed between its source
+  quake and a nearby past quake, so it follows the fault, and has about the same magnitude. Real
+  earthquakes cluster in bursts, so actual activity is less even than this.
 - The Permian trend lines up in time with Texas's injection limits, but four years of counts can't
   prove cause.
 

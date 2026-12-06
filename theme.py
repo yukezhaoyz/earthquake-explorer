@@ -91,6 +91,9 @@ p.lede {{ font-size: 1.15rem !important; color: {TEXT_2}; margin: 0 0 0.75rem; }
 .method {{ max-width: 960px; font-size: 0.92rem; line-height: 1.6; color: {TEXT_2};
           margin: 0.25rem 0 0.75rem; }}
 .method b {{ color: {TEXT}; }}
+.method p {{ margin: 0.2rem 0 0.4rem; }}
+.method ul {{ margin: 0; padding-left: 1.2rem; }}
+.method li {{ margin: 0.1rem 0; }}
 .footer {{ color: {TEXT_2}; font-size: 0.85rem; text-align: center; padding: 1.5rem 0; }}
 </style>
 """

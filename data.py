@@ -100,29 +100,25 @@ def count_grid(frame):
 
 
 # ---------------------------------------------------------------- "what could come next"
-# Earthquakes can't be predicted one by one, so this is a simulation, not a forecast.
-#   When: the wait between quakes follows the average rate in the data (a Poisson process).
-#   Where: two heuristics keep new quakes on real fault zones.
-#     0. Aftershocks are set aside first (Gardner-Knopoff declustering), so one huge sequence,
-#        like the thousands of aftershocks after the M8.8 Kamchatka quake, doesn't make that
-#        patch look permanently busier than every other fault.
-#     1. Busy places are favored. Each remaining past quake is weighted by the square root of how many
-#        quakes happened in its 1-degree patch and the 8 around it (about 100 km each way), so
-#        zones that shake again and again (Japan, Indonesia, Chile) are picked more often than
-#        one-off quakes in the open ocean. This follows the "smoothed seismicity" idea behind
-#        USGS hazard maps.
-#     2. New quakes stay on the line. A new quake lands somewhere between the chosen past quake
-#        and another past quake from the same patch, so it follows the trend of the fault the
-#        epicenters line up along, plus a few km of noise.
-#   How big: the magnitude of the chosen past quake, give or take 0.05.
-# Real quakes also cluster in aftershock sequences, which this simple model leaves out.
+# Earthquakes can't be predicted one at a time, so this shows one possible future, not a forecast.
+#   Timing: new quakes arrive at the average rate in the data (a Poisson process).
+#   Location: each new quake is based on a past quake.
+#     Rule 0 (aftershocks): aftershocks of large quakes are removed first, so one major event
+#       doesn't overstate how active its area is.
+#     Rule 1 (location): areas with repeated activity are chosen more often than isolated events.
+#       Each past quake is weighted by the square root of the count in its 1-degree patch and
+#       the 8 around it.
+#     Rule 2 (fault lines): each new quake is placed between its source quake and a nearby past
+#       quake from the same patch, plus a little noise, so it follows the fault.
+#   Magnitude: about the same as the source quake, give or take 0.05.
+# Real earthquakes cluster in bursts, so actual activity is less even than this.
 CELL_DEG = 1.0  # patch size for the density and the along-fault partner
 MAINSHOCK_MIN = 6.0  # only quakes this big or bigger get an aftershock window
 
 
 @st.cache_data(show_spinner=False, max_entries=20)
 def mainshocks(frame):
-    """Heuristic 0: True for quakes that are not aftershocks of a bigger, earlier quake.
+    """Rule 0: True for quakes that are not aftershocks of a bigger, earlier quake.
     Windows from Gardner & Knopoff (1974): bigger quakes have longer, wider aftershock zones."""
     keep = np.ones(len(frame), dtype=bool)
     mags = frame["mag"].to_numpy()
@@ -156,7 +152,7 @@ def _cells(frame):
 
 
 def place_weights(frame):
-    """Heuristic 1: how strongly each past quake pulls new ones (sums to 1)."""
+    """Rule 1: how strongly each past quake pulls new ones (sums to 1)."""
     rows, cols = _cells(frame)
     n_rows, n_cols = int(180 / CELL_DEG), int(360 / CELL_DEG)
     grid = np.zeros((n_rows, n_cols))
@@ -176,7 +172,7 @@ def simulate_next(frame, n=100, seed=0):
     lat, lon, mag = (frame[c].to_numpy() for c in ("latitude", "longitude", "mag"))
     picks = rng.choice(len(frame), n, p=place_weights(frame))
 
-    # Heuristic 2: a partner quake from the same patch, then a point between the two.
+    # Rule 2: a partner quake from the same patch, then a point between the two.
     rows, cols = _cells(frame)
     cell = rows * 1000 + cols
     order = np.argsort(cell, kind="stable")
